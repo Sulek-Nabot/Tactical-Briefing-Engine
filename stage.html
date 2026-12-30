@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Briefing Stage - Tactical Briefing Engine</title>
+<!--
+  CLEAN BRIEFING STAGE - this is the window you record with OBS.
+  Open it from the Director Control Panel (index.html) with "Open stage window".
+  Double-click (or F11) for fullscreen. stage.html?obs = exact 1920x1080 pixels,
+  stage.html?obs=1440 = exact 2560x1440, stage.html?obs=2160 = exact 3840x2160 (needs a 4K screen).
+-->
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/stage.css">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; cursor: none; }
+  #stage-host { position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; }
+  body.exact #stage-host { right: auto; bottom: auto; width: 1920px; height: 1080px; }
+  #waiting { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); font: 15px/1.6 "IBM Plex Mono", Consolas, monospace;
+    color: #8c8577; text-align: center; letter-spacing: 0.06em; cursor: default; }
+  /* "blank" (export: after the end of a range): only the stage background stays */
+  #blank { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: none; z-index: 5; }
+  body.exact #blank { right: auto; bottom: auto; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<div id="stage-host"></div>
+<div id="blank"></div>
+<div id="waiting">WAITING FOR THE DIRECTOR CONTROL PANEL&hellip;<br>Open index.html and click &ldquo;Open stage window&rdquo;.</div>
+<script src="js/core/util.js"></script>
+<script src="js/core/camera.js"></script>
+<script src="js/core/schema.js"></script>
+<script src="js/core/clips.js"></script>
+<script src="js/core/evaluator.js"></script>
+<script src="js/core/storage.js"></script>
+<script src="js/core/link.js"></script>
+<script src="js/core/audio.js"></script>
+<script src="js/render/effects.js"></script>
+<script src="js/render/fx-layers.js"></script>
+<script src="js/render/elements.js"></script>
+<script src="js/render/renderer.js"></script>
+<script src="js/stage/stage-main.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Director Control Panel - Tactical Briefing Engine</title>
+<!--
+  TACTICAL BRIEFING ENGINE - ANALOG HORROR EDITION
+  Director Control Panel. Double-click this file to start (Chrome or Edge).
+  Then click "Open stage window" for the clean briefing you record with OBS.
+  Full guide: docs/MANUAL.md in this folder.
+-->
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/stage.css">
+<link rel="stylesheet" href="css/editor.css">
+</head>
+<body class="mode-edit">
+<div id="app">
+  <header id="top">
+    <div class="brand"><i></i>TACTICAL BRIEFING ENGINE <small id="ver"></small></div>
+    <div id="projName" title="Current project"></div>
+    <div class="modes" id="modes" title="EDIT: prepare + place cues at the playhead.  DIRECTOR: play your narration and record button presses.  LIVE: perform immediately, nothing is recorded.">
+      <button data-mode="edit" class="on">Edit</button><button data-mode="director">Director</button><button data-mode="live">Live</button>
+    </div>
+    <span id="recBadge">&#9679; REC</span>
+    <div class="spacer"></div>
+    <button class="btn icon" id="btnUndo" title="Undo (Ctrl+Z)">&#8630;</button>
+    <button class="btn icon" id="btnRedo" title="Redo (Ctrl+Y)">&#8631;</button>
+    <span id="saveState">&#8212;</span>
+    <span id="stageState" title="Clean stage window status">STAGE: CLOSED</span>
+    <button class="btn primary" id="btnStage" title="Open the clean briefing window to record with OBS">Open stage window</button>
+    <button class="btn ghost icon" id="btnKeys" title="Keyboard shortcuts">&#9000;</button>
+    <button class="btn ghost icon" id="btnLeft" title="Show / hide left panel">&#9664;</button>
+    <button class="btn ghost icon" id="btnRight" title="Show / hide right panel">&#9654;</button>
+    <button class="btn ghost icon" id="btnHelp" title="Quick help">?</button>
+  </header>
+
+  <aside id="left">
+    <div class="tabs" id="leftTabs">
+      <button data-tab="layers" class="on">Scenes</button><button data-tab="media">Media</button><button data-tab="audio">Audio</button>
+      <button data-tab="speakers">Speakers</button><button data-tab="camera">Camera</button><button data-tab="export">Export</button><button data-tab="project">Project</button>
+    </div>
+    <div class="panel-body" id="leftBody"></div>
+  </aside>
+
+  <main id="center">
+    <div id="previewBar">
+      <span class="lbl">Preview</span>
+      <label class="btn small ghost" title="Show hidden elements as faint dashed outlines while editing (EDIT mode only)"><input type="checkbox" id="optGhost" checked> Ghost hidden</label>
+      <label class="btn small ghost" title="Ignore the timeline camera while editing layouts"><input type="checkbox" id="optFlat"> Flat edit camera</label>
+      <label class="btn small ghost" title="Show title-safe area (90%)"><input type="checkbox" id="optSafe"> Safe area</label>
+      <label class="btn small ghost" title="Turn the preview off to save power while the stage window records"><input type="checkbox" id="optPreview" checked> Preview on</label>
+      <label class="btn small ghost" title="Graphics quality of THIS preview only. The stage window and exports always use the project's output quality (Project settings)."><select id="optPQ"><option value="auto">Preview: as output</option><option value="medium">Preview: medium</option><option value="low">Preview: low (slow PC)</option></select></label>
+      <span class="spacer"></span>
+      <span id="modeHint"></span>
+    </div>
+    <div id="previewWrap">
+      <div id="previewHost"></div>
+      <div id="previewOff">Preview paused to save power.<br>The stage window keeps running.</div>
+      <div id="dropHint">DROP IMAGES, VIDEOS OR AUDIO TO IMPORT</div>
+    </div>
+    <div id="deck"></div>
+  </main>
+
+  <aside id="right">
+    <div class="tabs"><button class="on" id="rightTitle">Properties</button></div>
+    <div class="panel-body" id="inspector"></div>
+  </aside>
+
+  <section id="timeline">
+    <div id="tlResize" title="Drag to resize the timeline"></div>
+    <div id="tlBar"></div>
+    <div id="tlMain">
+      <div id="tlLabels"></div>
+      <div id="tlScroll"><div id="tlCanvasWrap"></div></div>
+      <div id="tlLive">LIVE MODE &mdash; actions happen immediately and are not recorded.<br>Switch to DIRECTOR to record them onto the timeline.</div>
+    </div>
+  </section>
+
+  <footer id="status">
+    <span id="statusMsg" title="Click to see the full log">Ready.</span>
+    <span id="statusInfo"></span>
+  </footer>
+</div>
+<input type="file" id="fileInput" multiple style="display:none">
+
+<script src="js/core/util.js"></script>
+<script src="js/core/camera.js"></script>
+<script src="js/core/schema.js"></script>
+<script src="js/core/clips.js"></script>
+<script src="js/core/evaluator.js"></script>
+<script src="js/core/storage.js"></script>
+<script src="js/core/zip.js"></script>
+<script src="js/core/link.js"></script>
+<script src="js/core/audio.js"></script>
+<script src="js/render/effects.js"></script>
+<script src="js/render/fx-layers.js"></script>
+<script src="js/render/elements.js"></script>
+<script src="js/render/renderer.js"></script>
+<script src="js/demo/demo-assets.js"></script>
+<script src="js/demo/demo-video.js"></script>
+<script src="js/demo/intruder-demo.js"></script>
+<script src="js/demo/intruder-case.js"></script>
+<script src="js/editor/store.js"></script>
+<script src="js/editor/transport.js"></script>
+<script src="js/editor/io.js"></script>
+<script src="js/editor/audio-edit.js"></script>
+<script src="js/editor/actions.js"></script>
+<script src="js/editor/library.js"></script>
+<script src="js/editor/exporter.js"></script>
+<script src="js/editor/dialogs.js"></script>
+<script src="js/editor/inspector.js"></script>
+<script src="js/editor/panels.js"></script>
+<script src="js/editor/deck.js"></script>
+<script src="js/editor/timeline.js"></script>
+<script src="js/editor/preview.js"></script>
+<script src="js/editor/main.js"></script>
+</body>
+</html>
